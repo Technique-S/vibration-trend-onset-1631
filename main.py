@@ -137,6 +137,9 @@ def _classify(t, v):
     span = ta[-1] - ta[0]
     g = _smooth(ta, va, span, half=3.0, n_grid=260, minpts=4)
     if len(g) < 12:
+        # A sparse series: widen the window and lower the point requirement once before giving up.
+        g = _smooth(ta, va, span, half=6.0, n_grid=260, minpts=2)
+    if len(g) < 12:
         return "insufficient_data", None
     gt = [p[0] for p in g]
     gv = [p[1] for p in g]
